@@ -90,7 +90,7 @@ export function AdminSidebar({
   return (
     <TooltipProvider delayDuration={150}>
       <aside
-        className="fixed inset-y-0 left-0 z-50 border-r border-border/50 bg-background/80 backdrop-blur-xl admin-sidebar"
+        className="fixed inset-y-0 left-0 z-50 border-r border-border/50 bg-[#fafafa] dark:bg-background/80 backdrop-blur-xl admin-sidebar"
         style={{ width, transition: "width 200ms" }}
       >
         <div className="flex h-full flex-col">

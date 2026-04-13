@@ -4,7 +4,9 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
+import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { Magnet } from "@/components/react-bits"
 import { useNavConfig } from "@/hooks/useNavConfig"
 import { defaultNav } from "@/lib/nav-config"
 import { getBeijingVolShort } from "@/lib/date-util"
@@ -34,27 +36,28 @@ export function MagazineSidebar({ width = 200 }: { width?: number }) {
 
   return (
     <aside
-      className="hidden lg:flex fixed left-0 top-0 bottom-0 flex-col justify-between border-r border-border/50 bg-background/80 backdrop-blur-xl z-40 p-6"
+      className="hidden lg:flex fixed left-0 top-0 bottom-0 flex-col justify-between border-r border-border/50 bg-[#fafafa] dark:bg-background/80 backdrop-blur-xl z-40 p-6"
       style={{ width, transition: "width 200ms" }}
     >
       <div>
-        <Link href="/" className="group block mb-10">
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground">
-            {logoMain}
-            {logoRest && <span className="text-muted-foreground">{logoRest}</span>}
-          </h1>
-          <div
-            className="mt-1 h-[2px] w-8 bg-foreground/20 group-hover:w-full transition-all duration-500"
-            style={{ backgroundImage: "var(--pride-gradient-h)" }}
-          />
+        <Link href="/" className="group block mb-10 px-3">
+          <Magnet strength={0.15}>
+            <h1 className="font-serif text-2xl font-bold tracking-tight text-foreground">
+              {logoMain}
+              {logoRest && <span className="text-muted-foreground">{logoRest}</span>}
+            </h1>
+            <div
+              className="mt-1 h-[2px] w-8 bg-foreground/20 group-hover:w-full transition-all duration-500"
+              style={{ backgroundImage: "var(--pride-gradient-h)" }}
+            />
+          </Magnet>
         </Link>
 
         <nav className="space-y-1">
           {navKeys.map((item) => {
             const label = nav[item.key] ?? defaultNav[item.key] ?? item.key
             const isActive =
-              pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(item.href))
+              pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
 
             return (
               <Link
@@ -63,12 +66,22 @@ export function MagazineSidebar({ width = 200 }: { width?: number }) {
                 className={cn(
                   "group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 relative overflow-hidden",
                   isActive
-                    ? "text-foreground bg-accent"
+                    ? "text-foreground bg-[#eff0f0] dark:bg-accent"
                     : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
                 )}
               >
                 <i className={`${item.icon} text-base`} />
                 <span className="font-medium tracking-wide">{label}</span>
+                {isActive && (
+                  <motion.div
+                    layoutId="sidebar-active"
+                    className="absolute right-0 w-[2px] h-5 rounded-l-full origin-right scale-x-[-1]"
+                    style={{
+                      background: `linear-gradient(180deg, var(--color-pride-1), var(--color-pride-7))`,
+                    }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
               </Link>
             )
           })}
@@ -77,6 +90,7 @@ export function MagazineSidebar({ width = 200 }: { width?: number }) {
 
       <div className="space-y-4">
         <button
+          type="button"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-200 w-full"
         >

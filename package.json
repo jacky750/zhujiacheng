@@ -7,7 +7,10 @@
     "url": "https://github.com/fan18660557495/fanstudio.git"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
+    "dev:local": "next dev --webpack -H 127.0.0.1 -p 3000",
+    "dev:turbo": "next dev --turbopack",
+    "serve": "next start -p 3000",
     "build": "npx prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
