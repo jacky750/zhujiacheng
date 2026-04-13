@@ -1,0 +1,174 @@
+/**
+ * Hero 顶部呼吸光晕：ribbon / blob 使用 var(--color-pride-*)，随 ThemeColorProvider 与后台强调色联动。
+ * 由首页包裹层定高，此处 absolute 填满，叠在 main 流式布局内，确保在标题下方可见。
+ */
+
+.home-hero-breath-glow {
+  pointer-events: none;
+  position: absolute;
+  /* 略超出定高框，接近旧版 fixed 时「顶上一大片糊」的占比 */
+  inset: -18% -8% 6% -8%;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.home-hero-breath-glow__blob {
+  filter: blur(56px);
+  -webkit-filter: blur(56px);
+  will-change: opacity, transform;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.home-hero-breath-glow__blob--a {
+  opacity: 0.85;
+  background: radial-gradient(70% 70%, #bae6fd8c 0%, #fbcfe866 45%, #0000 72%);
+  width: min(92vw, 760px);
+  height: min(52vw, 360px);
+  animation: 6.5s ease-in-out infinite home-hero-breath-a;
+  top: -22%;
+  left: 50%;
+}
+
+.home-hero-breath-glow__blob--b {
+  background: radial-gradient(
+    ellipse 65% 65% at 50% 50%,
+    color-mix(in srgb, var(--color-pride-5) 32%, transparent) 0%,
+    #fed7aa61 42%,
+    transparent 70%
+  );
+  opacity: 0.65;
+  width: min(78vw, 600px);
+  height: min(46vw, 300px);
+  animation: 7.2s ease-in-out -2.8s infinite home-hero-breath-b;
+  /* 侧栏在左：主内容偏右，色团略靠右更贴阅读区 */
+  top: -6%;
+  left: clamp(36%, 18vw, 52%);
+}
+
+.home-hero-breath-glow__ribbon {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-pride-3) 22%, transparent) 22%,
+    color-mix(in srgb, var(--color-pride-5) 25%, transparent) 48%,
+    color-mix(in srgb, var(--color-pride-2) 20%, transparent) 72%,
+    transparent 100%
+  );
+  filter: blur(36px);
+  -webkit-filter: blur(36px);
+  opacity: 0.52;
+  background-size: 200% 100%;
+  height: min(22vh, 150px);
+  animation: 9s ease-in-out infinite home-hero-breath-ribbon;
+  position: absolute;
+  top: 0%;
+  left: -28%;
+  right: -28%;
+}
+
+@keyframes home-hero-breath-a {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translate(-50%) scale(0.96);
+  }
+
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, 2%) scale(1.05);
+  }
+}
+
+@keyframes home-hero-breath-b {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate(0) scale(1.04);
+  }
+
+  50% {
+    opacity: 0.62;
+    transform: translate(6%, 4%) scale(0.94);
+  }
+}
+
+@keyframes home-hero-breath-ribbon {
+  0%,
+  100% {
+    opacity: 0.35;
+    background-position: 0%;
+  }
+
+  50% {
+    opacity: 0.55;
+    background-position: 100%;
+  }
+}
+
+.home-hero-breath-glow__fade {
+  z-index: 1;
+  /* 与旧版 min(42vh,380) 接近的消隐节奏：中下开始接白 */
+  background: linear-gradient(#0000 0% 42%, rgba(255, 255, 255, 0.28) 72%, rgba(255, 255, 255, 0.88) 100%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dark .home-hero-breath-glow__fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 38%,
+    color-mix(in srgb, var(--background) 70%, transparent) 90%,
+    var(--background) 100%
+  );
+}
+
+.dark .home-hero-breath-glow__blob--a {
+  background: radial-gradient(
+    ellipse 70% 70% at 50% 50%,
+    #38bdf838 0%,
+    color-mix(in srgb, var(--color-pride-5) 28%, transparent) 48%,
+    transparent 72%
+  );
+}
+
+.dark .home-hero-breath-glow__blob--b {
+  opacity: 0.5;
+  background: radial-gradient(
+    ellipse 65% 65% at 50% 50%,
+    color-mix(in srgb, var(--color-pride-6) 26%, transparent) 0%,
+    #fb923c2e 45%,
+    transparent 70%
+  );
+}
+
+.dark .home-hero-breath-glow__ribbon {
+  opacity: 0.38;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-breath-glow__blob--a,
+  .home-hero-breath-glow__blob--b,
+  .home-hero-breath-glow__ribbon {
+    animation: none;
+  }
+
+  .home-hero-breath-glow__blob--a {
+    opacity: 0.5;
+    transform: translate(-50%) scale(1);
+  }
+
+  .home-hero-breath-glow__blob--b {
+    opacity: 0.4;
+    transform: none;
+  }
+
+  .home-hero-breath-glow__ribbon {
+    opacity: 0.4;
+    background-position: 50%;
+  }
+}
