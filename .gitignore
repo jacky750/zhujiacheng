@@ -43,8 +43,7 @@ next-env.d.ts
 
 /src/generated/prisma
 
-# uploaded media files (dev only, production uses R2)
-/public/uploads
+# uploaded media files：已纳入版本控制并推送到远端（见 public/uploads）
 
 # private files (source files for download)
 /private-files
