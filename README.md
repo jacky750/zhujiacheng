@@ -22,6 +22,7 @@
 - [后台可配置内容](#后台可配置内容)
 - [技术栈](#技术栈)
 - [从零开始本地运行](#从零开始本地运行)
+- [与维护者环境完全一致（含后台数据）](#与维护者环境完全一致含后台数据)
 - [邮件通知配置（可选）](#邮件通知配置可选)
 - [常见问题](#常见问题)
 - [License](#license)
@@ -387,6 +388,52 @@ git clone https://github.com/你的用户名/fanstudio.git
 
 ---
 
+## 与维护者环境完全一致（含后台数据）
+
+要做到「别人下载 / clone 后，前台样式和后台数据与你本机一致」，需要三件事同时到位：
+
+| 部分 | 说明 |
+|------|------|
+| 代码 | `git clone` 仓库即可 |
+| 上传文件 | 仓库中的 `public/uploads`（若已纳入版本控制） |
+| 数据库 | 文章、作品、设置等都在 MySQL 里，需单独导出 / 导入 |
+
+### 你在本机（维护者）导出一份「全库备份」
+
+1. 确认项目根目录已有可用的 `.env`（`DATABASE_URL` 指向当前正在用的库）。  
+2. 本机已安装 MySQL 客户端，终端能执行 `mysqldump`。  
+3. 在项目根目录执行：
+
+```bash
+npm run db:export-for-clone
+```
+
+会在 `data/database-backup.sql` 生成备份文件。
+
+**安全说明：** 该文件里含用户表、密码哈希等敏感信息，**不要**推到**公开** GitHub；仅私有仓库或私发文件给可信同事时使用。
+
+若你希望协作者 clone 即得完整数据：把 `.gitignore` 里对 `data/database-backup.sql` 的那一行删掉（或注释掉），再 `git add data/database-backup.sql` 并推送；或把该 SQL 单独发网盘给对方。
+
+### 对方（协作者）本机还原为一致环境
+
+1. `git clone` 并 `cd` 进项目。  
+2. 复制 `.env`（至少配置好 `DATABASE_URL`，库名需与备份里一致；备份由 `mysqldump --databases` 生成，一般会包含建库语句）。  
+3. 将 `database-backup.sql` 放到项目的 `data/database-backup.sql`（若你通过 Git 提交了该文件，clone 后自然存在）。  
+4. 执行：
+
+```bash
+npm install
+npm run db:import-for-clone
+npx prisma generate
+npm run dev
+```
+
+**注意：** 导入会执行备份里的 `CREATE DATABASE` / `DROP` 等语句，请在**空库或可覆盖**的环境操作；若对方已用 `prisma migrate` 建过表，请先备份其数据再导入。
+
+导入完成后访问 http://localhost:3000 与后台，应与导出方一致（含已上传图片路径，前提是 `public/uploads` 与备份同源）。
+
+---
+
 ## 邮件通知配置（可选）
 
 配置后，用户赞助成功会自动收到邮件（含下载链接），返还时也会收到通知邮件。不配置则跳过邮件发送，不影响赞助流程。
@@ -438,7 +485,9 @@ fanstudio/
 ├── prisma/
 │   ├── schema.prisma            # 数据库表结构定义
 │   └── seed.ts                  # 初始数据（默认管理员账号等）
-├── public/                      # 静态资源（上传的图片等）
+├── public/                      # 静态资源（含 uploads 上传文件等）
+├── data/                        # 全库备份目录（见 npm run db:export-for-clone）
+├── scripts/                     # 辅助脚本（如数据库导出/导入）
 ├── docs/                        # 文档
 ├── .env.example                 # 环境变量模板
 └── package.json                 # 项目依赖配置

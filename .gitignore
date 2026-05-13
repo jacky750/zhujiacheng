@@ -57,3 +57,6 @@ docs/DOMAIN_MIGRATION.md
 
 # deploy script (contains server IP)
 deploy.sh
+
+# 全库 SQL 备份（含用户与后台数据）。默认不提交；若仓库为私有且希望 clone 即得一模一样，可取消下一行并提交该文件
+/data/database-backup.sql

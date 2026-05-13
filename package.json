@@ -20,7 +20,9 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "npx tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:export-for-clone": "node scripts/export-db-for-clone.mjs",
+    "db:import-for-clone": "node scripts/import-db-for-clone.mjs"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"
