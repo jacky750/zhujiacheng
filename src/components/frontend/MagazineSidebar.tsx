@@ -13,9 +13,9 @@ import { getBeijingVolShort } from "@/lib/date-util"
 
 const navKeys = [
   { key: "worksDesign" as const, href: "/works/design", icon: "ri-palette-line" },
+  { key: "designDocs" as const, href: "/design-docs", icon: "ri-file-list-3-line" },
   { key: "worksDev" as const, href: "/works/development", icon: "ri-code-s-slash-line" },
   { key: "blog" as const, href: "/blog", icon: "ri-quill-pen-line" },
-  { key: "tutorials" as const, href: "/tutorials", icon: "ri-video-line" },
   { key: "about" as const, href: "/about", icon: "ri-user-line" },
 ]
 

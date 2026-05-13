@@ -180,9 +180,11 @@ export default function FrontendLayoutClient({
         <div className="relative min-h-screen bg-[#ffffff] dark:bg-background transition-colors duration-300">
           <ScrollProgress />
           <CustomCursor />
-          <div className="fixed inset-0 pointer-events-none z-0">
-            <div className="absolute inset-0 grid-bg opacity-20 z-0" />
-          </div>
+          {!pathname?.startsWith("/design-docs") && (
+            <div className="fixed inset-0 pointer-events-none z-0">
+              <div className="absolute inset-0 grid-bg opacity-20 z-0" />
+            </div>
+          )}
           <MagazineSidebar width={sidebarWidth} />
           {/* Drag handle — desktop only */}
           <div

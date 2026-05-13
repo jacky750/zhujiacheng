@@ -184,11 +184,20 @@ export default function AboutPage() {
                 )
               })}
             </div>
-            <div className="mt-[36px]">
+            <div className="mt-[36px] flex w-full max-w-[280px] flex-col gap-3">
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-2xl bg-muted text-muted-foreground font-medium flex items-center justify-center gap-2 text-sm hover:text-foreground hover:bg-accent transition-colors"
+              >
+                <i className="ri-eye-line" />
+                查看简历
+              </a>
               <a
                 href={resumeUrl}
                 download
-                className="w-full max-w-[280px] py-3 rounded-2xl bg-muted text-muted-foreground font-medium flex items-center justify-center gap-2 text-sm hover:text-foreground hover:bg-accent transition-colors"
+                className="w-full py-3 rounded-2xl bg-muted text-muted-foreground font-medium flex items-center justify-center gap-2 text-sm hover:text-foreground hover:bg-accent transition-colors"
               >
                 <i className="ri-download-2-line" />
                 下载简历

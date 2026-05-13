@@ -9,9 +9,9 @@ import { defaultNav } from "@/lib/nav-config"
 
 const navItems = [
   { key: "worksDesign" as const, href: "/works/design", icon: "ri-palette-line", activeIcon: "ri-palette-fill" },
+  { key: "designDocs" as const, href: "/design-docs", icon: "ri-file-list-3-line", activeIcon: "ri-file-list-3-fill" },
   { key: "worksDev" as const, href: "/works/development", icon: "ri-code-s-slash-line", activeIcon: "ri-code-s-slash-fill" },
   { key: "blog" as const, href: "/blog", icon: "ri-article-line", activeIcon: "ri-article-fill" },
-  { key: "tutorials" as const, href: "/tutorials", icon: "ri-video-line", activeIcon: "ri-video-fill" },
   { key: "about" as const, href: "/about", icon: "ri-user-line", activeIcon: "ri-user-fill" },
 ]
 

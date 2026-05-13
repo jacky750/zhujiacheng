@@ -23,8 +23,8 @@ const navGroups = [
     items: [
       { name: "文章管理", href: "/admin/posts", icon: "ri-article-line" },
       { name: "设计作品", href: "/admin/works/design", icon: "ri-palette-line" },
+      { name: "设计文档", href: "/admin/design-docs", icon: "ri-file-list-3-line" },
       { name: "开发作品", href: "/admin/works/development", icon: "ri-code-s-slash-line" },
-      { name: "视频教程", href: "/admin/tutorials", icon: "ri-video-line" },
     ],
   },
   {

@@ -55,7 +55,6 @@ const quickActions = [
   { title: "写文章", desc: "发布新的笔记或文章", href: "/admin/posts/new", icon: "ri-article-line" },
   { title: "设计作品", desc: "添加新的设计作品", href: "/admin/works/new?type=design", icon: "ri-palette-line" },
   { title: "开发作品", desc: "添加新的开发作品", href: "/admin/works/new?type=development", icon: "ri-code-s-slash-line" },
-  { title: "视频教程", desc: "添加新的视频教程", href: "/admin/tutorials/new", icon: "ri-video-line" },
 ]
 
 const statusLabels: Record<string, { text: string; className: string; dotColor: string }> = {
@@ -199,7 +198,7 @@ export default function DashboardContent({
       </div>
 
       {/* ---- stats cards ---- */}
-      <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
         <StatCard
           title="文章"
           value={String(stats.totalPosts)}
@@ -220,13 +219,6 @@ export default function DashboardContent({
           subtitle={`+${stats.monthDevWorks} 本月`}
           icon="ri-code-s-slash-line"
           href="/admin/works/development"
-        />
-        <StatCard
-          title="视频教程"
-          value={String(stats.totalTutorials)}
-          subtitle={`+${stats.monthTutorials} 本月`}
-          icon="ri-video-line"
-          href="/admin/tutorials"
         />
         <StatCard
           title="订单"

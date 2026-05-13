@@ -18,7 +18,13 @@ const MAX_DIMENSION = 2560
 const JPEG_QUALITY = 92
 const WEBP_QUALITY = 92
 
-export type MediaEntityType = "POST" | "WORK_DESIGN" | "WORK_DEVELOPMENT" | "TUTORIAL" | "SETTINGS"
+export type MediaEntityType =
+  | "POST"
+  | "WORK_DESIGN"
+  | "WORK_DEVELOPMENT"
+  | "TUTORIAL"
+  | "SETTINGS"
+  | "DESIGN_DOC"
 
 export interface SaveFileResult {
   /** 可直接在 <img src> 中使用的 URL，如 /uploads/POST/abc/xxx.webp */
@@ -39,44 +45,48 @@ export async function saveFile(
   let finalExt = getExtension(originalName, mimeType)
   const extLower = finalExt.toLowerCase()
   const isGif = mimeType === "image/gif" || extLower === ".gif"
+  const isSvg = mimeType === "image/svg+xml" || extLower === ".svg"
   const isImage = mimeType.startsWith("image/") || [".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".svg", ".avif"].includes(extLower)
 
-  // 图片保真压缩（GIF 保留原格式以支持动图）
-  if (isImage && !isGif) {
-    const pipeline = sharp(buffer).resize(MAX_DIMENSION, MAX_DIMENSION, {
-      fit: "inside",
-      withoutEnlargement: true,
-    })
+  // 图片保真压缩（GIF / SVG 保留原文件；sharp 不支持或解码失败时回退为原文件，避免上传失败）
+  if (isImage && !isGif && !isSvg) {
+    const extFromName = path.extname(originalName).toLowerCase()
+    try {
+      const pipeline = sharp(buffer).resize(MAX_DIMENSION, MAX_DIMENSION, {
+        fit: "inside",
+        withoutEnlargement: true,
+      })
 
-    if (mimeType === "image/png" || extLower === ".png") {
-      // PNG 走无损编码，最大程度保留细节和文字边缘锐度。
-      finalBuffer = await pipeline
-        .png({
-          compressionLevel: 9,
-          adaptiveFiltering: true,
-          palette: false,
-        })
-        .toBuffer()
-      finalExt = ".png"
-    } else if (mimeType === "image/jpeg" || mimeType === "image/jpg" || extLower === ".jpg" || extLower === ".jpeg") {
-      finalBuffer = await pipeline
-        .jpeg({
-          quality: JPEG_QUALITY,
-          mozjpeg: true,
-        })
-        .toBuffer()
-      finalExt = ".jpg"
-    } else if (mimeType === "image/webp" || extLower === ".webp") {
-      finalBuffer = await pipeline
-        .webp({ quality: WEBP_QUALITY })
-        .toBuffer()
-      finalExt = ".webp"
-    } else {
-      // 其他图片类型统一转为高质量 WebP。
-      finalBuffer = await pipeline
-        .webp({ quality: WEBP_QUALITY })
-        .toBuffer()
-      finalExt = ".webp"
+      if (mimeType === "image/png" || extLower === ".png") {
+        finalBuffer = await pipeline
+          .png({
+            compressionLevel: 9,
+            adaptiveFiltering: true,
+            palette: false,
+          })
+          .toBuffer()
+        finalExt = ".png"
+      } else if (mimeType === "image/jpeg" || mimeType === "image/jpg" || extLower === ".jpg" || extLower === ".jpeg") {
+        finalBuffer = await pipeline
+          .jpeg({
+            quality: JPEG_QUALITY,
+            mozjpeg: true,
+          })
+          .toBuffer()
+        finalExt = ".jpg"
+      } else if (mimeType === "image/webp" || extLower === ".webp") {
+        finalBuffer = await pipeline.webp({ quality: WEBP_QUALITY }).toBuffer()
+        finalExt = ".webp"
+      } else {
+        finalBuffer = await pipeline.webp({ quality: WEBP_QUALITY }).toBuffer()
+        finalExt = ".webp"
+      }
+    } catch {
+      finalBuffer = buffer
+      finalExt =
+        extFromName ||
+        extLower ||
+        (mimeType === "image/png" ? ".png" : mimeType === "image/webp" ? ".webp" : ".jpg")
     }
   }
 
@@ -89,7 +99,8 @@ export async function saveFile(
   const absolutePath = path.join(process.cwd(), UPLOAD_DIR, key)
   const dir = path.dirname(absolutePath)
   await mkdir(dir, { recursive: true })
-  await writeFile(absolutePath, finalBuffer, { flag: "wx" })
+  // 使用 w：避免极端情况下 wx 与重试逻辑导致写入失败；文件名含随机串，不会覆盖他人文件
+  await writeFile(absolutePath, finalBuffer, { flag: "w" })
 
   const url = `/uploads/${key.replace(/\\/g, "/")}`
   return { url, key }
@@ -112,9 +123,20 @@ function getExtension(originalName: string, mimeType: string): string {
   if (fromName) return fromName
   const mimeToExt: Record<string, string> = {
     "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
     "image/png": ".png",
     "image/gif": ".gif",
     "image/webp": ".webp",
+    "image/bmp": ".bmp",
+    "image/avif": ".avif",
+    "image/svg+xml": ".svg",
+    "application/pdf": ".pdf",
+    "application/msword": ".doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
+    "application/vnd.ms-excel": ".xls",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ".xlsx",
+    "application/vnd.ms-powerpoint": ".ppt",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": ".pptx",
   }
   return mimeToExt[mimeType] ?? ""
 }

@@ -350,7 +350,6 @@ function SectionHeader({ title, linkHref, linkText = "查看全部" }: { title: 
           <h2 className="font-serif text-[32px] font-bold text-foreground tracking-tight leading-tight">
             {title}
           </h2>
-          <div className="hidden md:block h-[1px] w-16 bg-border mt-2" />
         </div>
         <Link
           href={linkHref}

@@ -59,7 +59,6 @@ type NavData = {
   worksDev?: string
   blog?: string
   about?: string
-  tutorials?: string
 }
 
 type PageCopyData = {
@@ -110,7 +109,6 @@ export default function SettingsPage() {
   const [navWorksDev, setNavWorksDev] = useState(defaultNav.worksDev ?? "")
   const [navBlog, setNavBlog] = useState(defaultNav.blog ?? "")
   const [navAbout, setNavAbout] = useState(defaultNav.about ?? "")
-  const [navTutorials, setNavTutorials] = useState(defaultNav.tutorials ?? "")
   const [worksDesignDesc, setWorksDesignDesc] = useState(defaultPageCopy.worksDesignDesc ?? "")
   const [worksDevDesc, setWorksDevDesc] = useState(defaultPageCopy.worksDevDesc ?? "")
   const [blogDesc, setBlogDesc] = useState(defaultPageCopy.blogDesc ?? "")
@@ -223,7 +221,6 @@ export default function SettingsPage() {
         setNavWorksDev(nav.worksDev ?? defaultNav.worksDev ?? "")
         setNavBlog(nav.blog ?? defaultNav.blog ?? "")
         setNavAbout(nav.about ?? defaultNav.about ?? "")
-        setNavTutorials(nav.tutorials ?? defaultNav.tutorials ?? "")
         const copy = (data.pageCopy as PageCopyData) || {}
         setWorksDesignDesc(copy.worksDesignDesc ?? defaultPageCopy.worksDesignDesc ?? "")
         setWorksDevDesc(copy.worksDevDesc ?? defaultPageCopy.worksDevDesc ?? "")
@@ -312,7 +309,6 @@ export default function SettingsPage() {
             worksDev: navWorksDev.trim() || (defaultNav.worksDev ?? ""),
             blog: navBlog.trim() || (defaultNav.blog ?? ""),
             about: navAbout.trim() || (defaultNav.about ?? ""),
-            tutorials: navTutorials.trim() || (defaultNav.tutorials ?? ""),
           },
           pageCopy: {
             worksDesignDesc: worksDesignDesc.trim(),
@@ -881,41 +877,6 @@ export default function SettingsPage() {
                     <Label htmlFor="coverRatioBlog">封面比例</Label>
                     <Select value={coverRatioBlog} onValueChange={(v) => setCoverRatioBlog(normalizeCoverRatio(v))}>
                       <SelectTrigger id="coverRatioBlog">
-                        <SelectValue placeholder="选择比例" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {COVER_RATIO_OPTIONS.map((item) => (
-                          <SelectItem key={item.id} value={item.id}>{item.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* 视频教程 */}
-              <div className="space-y-4">
-                <p className="text-sm font-semibold text-foreground">视频教程</p>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <div className="space-y-2">
-                    <Label htmlFor="navTutorials">导航名称</Label>
-                    <Input id="navTutorials" value={navTutorials} onChange={(e) => setNavTutorials(e.target.value)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="tutorialsDesc">页面介绍</Label>
-                    <Input
-                      id="tutorialsDesc"
-                      placeholder="视频类教材合集，包含 B 站、YouTube 等"
-                      value={tutorialsDesc}
-                      onChange={(e) => setTutorialsDesc(e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="coverRatioTutorials">封面比例</Label>
-                    <Select value={coverRatioTutorials} onValueChange={(v) => setCoverRatioTutorials(normalizeCoverRatio(v))}>
-                      <SelectTrigger id="coverRatioTutorials">
                         <SelectValue placeholder="选择比例" />
                       </SelectTrigger>
                       <SelectContent>

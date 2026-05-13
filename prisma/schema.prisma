@@ -197,6 +197,19 @@ model Settings {
   updatedAt     DateTime @updatedAt
 }
 
+// ==================== 设计文档模型 ====================
+model DesignDocument {
+  id        String   @id @default(cuid())
+  title     String   @db.VarChar(255)
+  author    String   @db.VarChar(100)
+  fileUrl   String   @db.Text
+  fileName  String?  @db.VarChar(255)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
 // ==================== 视频教程模型 ====================
 model VideoTutorial {
   id          String    @id @default(cuid())
